@@ -1,0 +1,474 @@
+/* src/components/OrderHistory.css */
+
+/* The main flex wrapper to have sidebar on the left + content on the right */
+.order-history-page {
+  display: flex;
+  min-height: 80vh; /* Adjust as needed */
+  background-color: #f9f9f9;
+}
+
+/* Sidebar styling */
+.order-history-sidebar {
+  width: 200px; /* or 220px, your choice */
+  background-color: #ffffff;
+  padding: 25px 20px;
+  box-sizing: border-box;
+  border-right: 1px solid #e0e0e0;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.order-history-sidebar h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.5em;
+  color: #333333;
+}
+
+.order-history-sidebar ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.order-history-sidebar li {
+  margin-bottom: 15px;
+}
+
+.order-sidebar-link {
+  text-decoration: none;
+  color: #555555;
+  font-weight: 500;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.order-sidebar-link:hover {
+  background-color: #007BFF;
+  color: #ffffff;
+}
+
+/* Main content styling */
+.order-history-main {
+  flex: 1; /* Takes up the remaining space */
+  padding: 30px 40px;
+  box-sizing: border-box;
+  background-color: #f9f9f9;
+}
+
+.order-history-main h2 {
+  margin-bottom: 25px;
+  font-size: 2em;
+  color: #333333;
+}
+
+/* Search bar styling */
+.order-search-bar {
+  margin-bottom: 25px;
+}
+
+.order-search-bar input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1em;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.order-search-bar input:focus {
+  border-color: #007BFF;
+  outline: none;
+}
+
+/* No orders message */
+.order-no-orders {
+  font-size: 1.2em;
+  color: #777777;
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* Individual order card */
+.order-history-card {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.order-history-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Top summary section in the order card */
+.order-history-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  cursor: pointer;
+  background-color: #f7f7f7;
+  transition: background-color 0.3s;
+}
+
+.order-history-summary:hover {
+  background-color: #eaeaea;
+}
+
+.order-info-grid {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.order-info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #555555;
+  margin-bottom: 5px;
+  font-size: 0.95em;
+}
+
+.info-data {
+  font-size: 1.1em;
+  color: #333333;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 0.9em;
+  text-transform: capitalize;
+}
+
+/* Example status colors */
+.status.processing {
+  background-color: #FFC107; /* Yellow */
+}
+.status.delivered {
+  background-color: #28A745; /* Green */
+}
+.status.in-transit {
+  background-color: #17A2B8; /* Teal */
+}
+.status.cancelled {
+  background-color: #e60808; 
+}
+
+/* Toggle icon arrow */
+.order-toggle-icon {
+  display: flex;
+  align-items: center;
+}
+
+.order-icon {
+  transition: transform 0.3s;
+}
+
+.order-icon-down {
+  transform: rotate(0deg);
+}
+
+.order-icon-up {
+  transform: rotate(180deg);
+}
+
+/* Products List Styling - Updated */
+.order-products-list {
+  padding: 15px 25px;
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Updated Products Row for Stacked Layout */
+.order-products-row {
+  display: flex;
+  flex-direction: column; /* Stack products vertically */
+  gap: 15px; /* Space between each product */
+  margin-bottom: 15px;
+}
+
+/* Updated Product Item Styling for Full-Width */
+.order-product-item {
+  display: flex;
+  justify-content: space-between; /* Separate image and details */
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fdfdfd;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s;
+}
+
+.order-product-item:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Product Image Styling */
+.order-product-image {
+  width: 100px;
+  height: 100px;
+  object-fit: contain; /* Ensure full image visibility */
+  border-radius: 6px;
+  margin-right: 15px; /* Space between image and details */
+}
+
+/* Product Details Styling */
+.order-product-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Allow details to take full width */
+}
+
+.order-product-name {
+  font-size: 1em;
+  font-weight: bold;
+  margin: 0 0 5px 0;
+}
+
+.order-product-details p {
+  margin: 2px 0;
+  color: #666666;
+  font-size: 0.95em;
+}
+
+/* If you want alternating rows of 3 and 4 products, 
+   keep the logic from your component grouping them. */
+
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+  .order-history-page {
+    flex-direction: column;
+  }
+
+  .order-history-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+  }
+
+  .order-history-main {
+    padding: 20px;
+  }
+
+  .order-info-grid {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .order-products-row {
+    flex-direction: column;
+  }
+}
+
+/* Modal Backdrop */
+.order-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal Content */
+.order-modal-content {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  position: relative;
+  max-width: 600px;
+  width: 90%;
+  max-height: 100vh;
+  overflow-y: auto;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.order-modal-close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Modal product details */
+.order-modal-product-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.order-modal-product-image {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.order-modal-product-info {
+  text-align: center;
+}
+
+.order-modal-view-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.order-modal-view-link:hover {
+  background-color: #0056b3;
+}
+
+/* Modal Divider */
+.order-modal-divider {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+/* Review Section */
+.order-modal-review-section {
+  margin-top: 20px;
+}
+
+.order-review-form .order-form-group {
+  margin-bottom: 15px;
+}
+
+.order-review-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.order-review-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: vertical;
+  font-size: 14px;
+}
+
+.order-submit-button {
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.order-submit-button:disabled {
+  background-color: #94d3a2;
+  cursor: not-allowed;
+}
+
+.order-submit-button:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+/* Star Rating */
+.order-star-rating {
+  display: flex;
+  flex-direction: row;
+}
+
+.order-star-rating button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 5px;
+  font-size: 24px;
+  color: #ccc;
+  transition: color 0.2s;
+}
+
+.order-star-rating button.on .star {
+  color: #ffc107;
+}
+
+.order-star-rating button.off .star {
+  color: #ccc;
+}
+
+.order-star-rating button:focus {
+  outline: none;
+}
+
+/* Refund Button Styling */
+.refund-button-container {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 25px;
+  background-color: #f7f7f7;
+  border-top: 1px solid #e0e0e0;
+}
+
+.refund-button {
+  background-color: #ff4757;
+  width: 140px;
+  color: #ffffff;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.3s;
+}
+
+.refund-button:hover {
+  background-color: #ff6b81;
+}
+
+.refund-button:disabled {
+  background-color: #ff9999;
+  cursor: not-allowed;
+}
+
+.cancel-button {
+  background-color: #ff4757; /* Kırmızı tonları */
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.95em;
+  transition: background-color 0.3s;
+}
+
+.cancel-button:hover {
+  background-color: #ff6b81;
+}
+
+.cancel-button:disabled {
+  background-color: #ff9999;
+  cursor: not-allowed;
+}

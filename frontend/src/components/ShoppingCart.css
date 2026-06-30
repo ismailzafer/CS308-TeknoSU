@@ -1,0 +1,214 @@
+.shopping-cart-container {
+  width: 90%;
+  max-width: 1300px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.shopping-cart {
+  display: flex;
+  justify-content: space-between; /* Distribute the space between items */
+  width: 100%;
+  gap: 40px;
+}
+
+.checkout-btn:disabled {
+  background: #ccc; /* Gray background for disabled state */
+  color: #888; /* Dimmed text color for disabled button */
+  cursor: not-allowed; /* Change cursor to not-allowed */
+}
+
+.cart-items {
+  flex: 1; /* Allow cart-items to take up remaining space */
+  max-height: 75vh;
+  overflow-y: auto;
+  padding-right: 30px;
+}
+
+.cart-items h2 {
+  margin-bottom: 1rem;
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  z-index: 10;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  padding: 30px; /* Increase padding for better spacing */
+  border-bottom: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #e4e4e1c4;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.item-image {
+  width: 80px; /* Increase image size */
+  height: auto;
+  object-fit: cover; /* Ensures image maintains its aspect ratio */
+}
+
+.item-details {
+  flex: 5;
+  margin-left: 2rem; /* Increase margin for more space */
+  max-width: 75%; /* Allow details section to take more space */
+}
+
+.item-details p {
+  color: #888;
+  font-size: 1rem; /* Increase font size for better readability */
+}
+
+.item-details h3 {
+  margin: 0;
+  font-size: 1.2rem; /* Increase font size for item name */
+}
+
+.item-quantity {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Increase gap between quantity buttons */
+}
+
+.item-quantity button {
+  background: #f0f0f0;
+  border: none;
+  padding: 1rem; /* Increase padding for easier clicking */
+  cursor: pointer;
+  font-size: 1.2rem; /* Increase button text size */
+}
+
+.item-quantity span {
+  font-size: 1.2rem; /* Increase quantity number font size */
+}
+
+.item-price {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.6em; /* Increase font size for price */
+  font-weight: bold;
+  max-width: 100%;
+}
+
+.remove-item {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 2rem; /* Increase font size for remove icon */
+}
+
+.back-to-shop {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.back-to-shop:hover {
+  text-decoration: underline;
+}
+
+.summary {
+  flex: 0 0 30%; /* Keep summary width fixed */
+  padding: 20px;
+  background-color: #d0d1ce;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.summary h2 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  border-bottom: 3px solid #ddd; /* Çizgi ekleniyor */
+  padding-bottom: 10px; /* Çizgi ve başlık arasına boşluk ekleniyor */
+}
+
+.summary-item {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.summary-item label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.summary-item select,
+.summary-item input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.summary-total {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-top: 1rem;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.summary button {
+  width: 100%;
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #f48220;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 20px;
+}
+
+.summary button:hover {
+  background-color: #f48220;
+}
+
+.checkout-btn {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  background: black;
+  color: white;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+
+.checkout-btn:disabled {
+  background: #ccc; /* Gray background for disabled state */
+  color: #888; /* Dimmed text color for disabled button */
+  cursor: not-allowed; /* Change cursor to not-allowed */
+}
+
+.empty-cart-message {
+  margin-top: 10px;
+  color: #f48220; /* Highlight the message with orange color */
+  font-size: 0.9rem;
+  text-align: center;
+}
